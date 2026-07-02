@@ -21,8 +21,10 @@ pipeline {
         stage('Application Image Build') {
             steps {
                 echo 'Perform Application Image Build'
-				sh "docker build -t loksaieta/bankingwebapp:${BUILD_NUMBER} ."
-				sh "docker tag loksaieta/bankingwebapp:${BUILD_NUMBER} loksaieta/bankingwebapp:latest"
+				sh "docker build -t saianushakakarla/bankingwebapp:${BUILD_NUMBER} ."
+				sh "docker tag saianushakakarla/bankingwebapp:${BUILD_NUMBER} saianushakakarla
+
+/bankingwebapp:latest"
             }
         }
         stage('Login to DockerHub') {
@@ -35,10 +37,10 @@ pipeline {
         stage('Push to DockerHub') {
             steps {
                 echo 'Push Image to DockerHub'
-				sh "docker push loksaieta/bankingwebapp:${BUILD_NUMBER}"
-				sh "docker push loksaieta/bankingwebapp:latest"
-				sh "docker rmi loksaieta/bankingwebapp:${BUILD_NUMBER}"
-				sh "docker rmi loksaieta/bankingwebapp:latest"
+				sh "docker push saianushakakarla/bankingwebapp:${BUILD_NUMBER}"
+				sh "docker push saianushakakarla/bankingwebapp:latest"
+				sh "docker rmi saianushakakarla/bankingwebapp:${BUILD_NUMBER}"
+				sh "docker rmi saianushakakarla/bankingwebapp:latest"
             }
         }
         stage('Deploy to Kubernetes') {
