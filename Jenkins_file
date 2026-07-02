@@ -1,4 +1,4 @@
-pipeline {
+pipe'https://github.com/PL-DevOps-GenAI-A1125/BankingWebApp.git'line {
     agent { label 'slave1' }
 
 	environment {	
@@ -9,7 +9,7 @@ pipeline {
         stage('SCM_Checkout') {
             steps {
                 echo 'Perform SCM Checkout'
-				git 'https://github.com/PL-DevOps-GenAI-A1125/BankingWebApp.git'			
+				git 'https://github.com/Kakarlasaianusha/fundme-devops-project--1.git'			
             }
         }
         stage('Application Build') {
