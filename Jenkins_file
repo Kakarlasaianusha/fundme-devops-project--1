@@ -1,4 +1,4 @@
-pipe'https://github.com/PL-DevOps-GenAI-A1125/BankingWebApp.git'line {
+pipeline {
     agent { label 'slave1' }
 
 	environment {	
