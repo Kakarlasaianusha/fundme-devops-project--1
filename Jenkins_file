@@ -9,7 +9,7 @@ pipeline {
         stage('SCM_Checkout') {
             steps {
                 echo 'Perform SCM Checkout'
-				git 'https://github.com/PL-DevOps-GenAI-A1125/BankingWebApp.git'			
+				git 'https://github.com/Kakarlasaianusha/fundme-devops-project--1.git'			
             }
         }
         stage('Application Build') {
@@ -21,8 +21,8 @@ pipeline {
         stage('Application Image Build') {
             steps {
                 echo 'Perform Application Image Build'
-				sh "docker build -t loksaieta/bankingwebapp:${BUILD_NUMBER} ."
-				sh "docker tag loksaieta/bankingwebapp:${BUILD_NUMBER} loksaieta/bankingwebapp:latest"
+				sh "docker build -t kakarlasaianusha/bankingwebapp:${BUILD_NUMBER} ."
+                                sh "docker tag kakarlasaianusha/bankingwebapp:${BUILD_NUMBER} kakarlasaianusha/bankingwebapp:latest"
             }
         }
         stage('Login to DockerHub') {
@@ -35,10 +35,10 @@ pipeline {
         stage('Push to DockerHub') {
             steps {
                 echo 'Push Image to DockerHub'
-				sh "docker push loksaieta/bankingwebapp:${BUILD_NUMBER}"
-				sh "docker push loksaieta/bankingwebapp:latest"
-				sh "docker rmi loksaieta/bankingwebapp:${BUILD_NUMBER}"
-				sh "docker rmi loksaieta/bankingwebapp:latest"
+				sh "docker push kakarlasaianusha/bankingwebapp:${BUILD_NUMBER}"
+				sh "docker push kakarlasaianusha/bankingwebapp:latest"
+				sh "docker rmi kakarlasaianusha/bankingwebapp:${BUILD_NUMBER}"
+				sh "docker rmi kakarlasaianusha/bankingwebapp:latest"
             }
         }
         stage('Deploy to Kubernetes') {
