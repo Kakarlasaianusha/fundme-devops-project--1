@@ -9,7 +9,7 @@ pipeline {
         stage('SCM_Checkout') {
             steps {
                 echo 'Perform SCM Checkout'
-				git 'https://github.com/Kakarlasaianusha/fundme-devops-project--1.git'			
+				git 'https://github.com/saianushakakarla/fundme-devops-project--1.git'			
             }
         }
         stage('Application Build') {
