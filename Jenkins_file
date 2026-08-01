@@ -22,7 +22,7 @@ pipeline {
             steps {
                 echo 'Perform Application Image Build'
 				sh "docker build -t saianushakakarla/bankingwebapp:${BUILD_NUMBER} ."
-                                sh "docker tag saianushakakarla/bankingwebapp:${BUILD_NUMBER} kakarlasaianusha/bankingwebapp:latest"
+                                sh "docker tag saianushakakarla/bankingwebapp:${BUILD_NUMBER} saianushakakarla/bankingwebapp:latest"
             }
         }
         stage('Login to DockerHub') {
